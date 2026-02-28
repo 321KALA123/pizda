@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Script Viewer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 300px;
+      font-family: monospace;
+      font-size: 14px;
+      margin-top: 10px;
+      white-space: pre;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Viewer Script Roblox</h1>
+  <p>Scriptul tău de pe GitHub:</p>
+
+  <button onclick="copyScript()">Copiază Scriptul</button>
+  
+  <textarea id="scriptBox" readonly>Se încarcă…</textarea>
+
+  <script>
+    // link-ul RAW al scriptului tău
+    const scriptRawURL = "https://raw.githubusercontent.com/321KALA123/33e/main/test%2033e.lua";
+
+    fetch(scriptRawURL)
+      .then(response => response.text())
+      .then(text => {
+        document.getElementById("scriptBox").value = text;
+      })
+      .catch(err => {
+        document.getElementById("scriptBox").value = "Eroare la încărcare: " + err;
+      });
+
+    function copyScript() {
+      const box = document.getElementById("scriptBox");
+      box.select();
+      document.execCommand("copy");
+      alert("Script copiat!");
+    }
+  </script>
+</body>
+</html>
